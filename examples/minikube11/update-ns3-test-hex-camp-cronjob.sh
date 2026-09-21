@@ -95,4 +95,10 @@ update ns-islandhex-3
 update ns-peerhex-3
 #update ns-peerhex-4
 
+# Update ns-cdmxhex-{1,2,3,4}.hex.camp
+#update ns-cdmxhex-1
+#update ns-cdmxhex-2
+update ns-cdmxhex-3
+#update ns-cdmxhex-4
+
 
