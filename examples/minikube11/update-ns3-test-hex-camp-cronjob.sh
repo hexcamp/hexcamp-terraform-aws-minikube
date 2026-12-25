@@ -8,11 +8,11 @@ HOSTED_ZONE_ID=Z0776169RPXDLRHZOI9Q
 export AWS_ACCESS_KEY_ID=$LOCALNET_FARM_ACCESS_KEY_ID
 export AWS_SECRET_ACCESS_KEY=$LOCALNET_FARM_SECRET_ACCESS_KEY
 
-IP=$(tofu output -raw public_ip)
+IP=$1
 
 if [ -z "$IP" ]; then
   echo "No IP available."
-  exit
+  exit 1
 fi
 
 
