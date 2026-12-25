@@ -61,4 +61,5 @@ EOF
 
 # Update $MINIKUBE.hex.camp
 update $MINIKUBE
+update "*.$MINIKUBE"
 
