@@ -5,9 +5,6 @@ set -euxo pipefail
 # hex.camp
 HOSTED_ZONE_ID=Z0776169RPXDLRHZOI9Q
 
-export AWS_ACCESS_KEY_ID=$JIMPICK_CADDY_DNS_ACCESS_KEY_ID
-export AWS_SECRET_ACCESS_KEY=$JIMPICK_CADDY_DNS_SECRET_ACCESS_KEY
-
 IP=$1
 
 if [ -z "$IP" ]; then
@@ -17,6 +14,9 @@ fi
 
 
 # Update
+
+export AWS_ACCESS_KEY_ID=$JIMPICK_CADDY_DNS_ACCESS_KEY_ID
+export AWS_SECRET_ACCESS_KEY=$JIMPICK_CADDY_DNS_SECRET_ACCESS_KEY
 
 AWS_IP=$(aws route53 list-resource-record-sets --hosted-zone-id $HOSTED_ZONE_ID | \
         jq -r '.ResourceRecordSets[] | select(.Name == "ns1.test.hex.camp.").ResourceRecords[0].Value')
